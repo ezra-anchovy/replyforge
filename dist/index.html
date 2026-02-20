@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReplyForge - AI Cold Reply Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-950 text-white">
+    <!-- Hero Section -->
+    <nav class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-lg flex items-center justify-center font-bold">R</div>
+            <span class="text-xl font-bold">ReplyForge</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="#features" class="text-gray-400 hover:text-white transition">Features</a>
+            <a href="#pricing" class="text-gray-400 hover:text-white transition">Pricing</a>
+            <a href="app.html" class="bg-violet-600 hover:bg-violet-500 px-4 py-2 rounded-lg font-medium transition">Try Free</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6">
+        <!-- Hero -->
+        <section class="py-24 text-center">
+            <div class="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 px-4 py-2 rounded-full text-sm text-violet-400 mb-6">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                AI-Powered Cold Outreach
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent leading-tight">
+                Write Cold Replies<br>That Actually Get Opened
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Generate personalized, non-spammy replies to LinkedIn posts and tweets in seconds. 
+                3 variants per lead, optimized for response rates.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="app.html" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 px-8 py-4 rounded-xl font-semibold text-lg transition shadow-lg shadow-violet-500/25">
+                    Start Free — 5 Replies/Day
+                </a>
+                <a href="#demo" class="bg-gray-800 hover:bg-gray-700 px-8 py-4 rounded-xl font-semibold text-lg transition border border-gray-700">
+                    Watch Demo
+                </a>
+            </div>
+            <p class="text-gray-500 mt-6 text-sm">No credit card required • Works instantly</p>
+        </section>
+
+        <!-- Demo Section -->
+        <section id="demo" class="py-16">
+            <div class="bg-gray-900 rounded-2xl border border-gray-800 p-8 max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="text-gray-500 text-sm ml-2">ReplyForge Demo</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-2">INPUT: Lead Context</p>
+                        <div class="bg-gray-800/50 rounded-lg p-4 text-sm space-y-2">
+                            <p><span class="text-violet-400">Name:</span> Sarah Chen</p>
+                            <p><span class="text-violet-400">Post:</span> "Just spent 3 hours debugging a race condition in our microservices. Anyone else hate distributed systems?"</p>
+                            <p><span class="text-violet-400">Pain:</span> Debugging complexity, time-consuming troubleshooting</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 mb-2">OUTPUT: 3 Reply Variants</p>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-gradient-to-r from-violet-500/10 to-transparent border-l-2 border-violet-500 p-3 rounded-r-lg">
+                                <p class="text-gray-300">"Sarah, that race condition pain is real. We built a tool that visualizes distributed traces — cut our debug time by 80%. Happy to share how?"</p>
+                                <p class="text-violet-400 text-xs mt-1">Casual + Value Prop</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-fuchsia-500/10 to-transparent border-l-2 border-fuchsia-500 p-3 rounded-r-lg">
+                                <p class="text-gray-300">"3 hours on a race condition? 😅 Been there. What's your stack? We found OpenTelemetry + Jaeger helped us spot these faster."</p>
+                                <p class="text-fuchsia-400 text-xs mt-1">Empathy + Question</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-pink-500/10 to-transparent border-l-2 border-pink-500 p-3 rounded-r-lg">
+                                <p class="text-gray-300">"Distributed systems debugging is the worst. I wrote up our team's playbook for catching race conditions early — want me to send it over?"</p>
+                                <p class="text-pink-400 text-xs mt-1">Helpful + Soft Ask</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Cold Reply Pros Use ReplyForge</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="w-12 h-12 bg-violet-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">3 Variants Instantly</h3>
+                    <p class="text-gray-400">Get casual, professional, and value-focused reply options. Pick the one that fits your style.</p>
+                </div>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="w-12 h-12 bg-fuchsia-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Non-Spammy by Design</h3>
+                    <p class="text-gray-400">Our AI is trained to write like a human, not a bot. No "synergy" or "circle back" — ever.</p>
+                </div>
+                <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="w-12 h-12 bg-pink-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Under 30 Seconds</h3>
+                    <p class="text-gray-400">Paste context, click generate, copy your reply. Scale your outreach without losing personalization.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-20">
+            <h2 class="text-3xl font-bold text-center mb-4">Simple Pricing</h2>
+            <p class="text-gray-400 text-center mb-12">Start free, upgrade when you need more.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+                    <h3 class="text-lg font-medium text-gray-400 mb-2">Free</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$0</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>5 replies per day</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>3 variants per reply</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>All reply styles</span>
+                        </li>
+                    </ul>
+                    <a href="app.html" class="block w-full text-center bg-gray-800 hover:bg-gray-700 py-3 rounded-lg font-medium transition">
+                        Get Started
+                    </a>
+                </div>
+                <div class="bg-gradient-to-b from-violet-600/20 to-fuchsia-600/20 border border-violet-500/30 rounded-2xl p-8 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3 py-1 rounded-full text-xs font-medium">
+                        POPULAR
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-400 mb-2">Pro</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$9</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Unlimited replies</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Priority generation</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Reply history</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Custom tone settings</span>
+                        </li>
+                    </ul>
+                    <a href="app.html" class="block w-full text-center bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-3 rounded-lg font-medium transition">
+                        Upgrade to Pro
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 text-center">
+            <div class="bg-gradient-to-r from-violet-600/20 via-fuchsia-600/20 to-pink-600/20 rounded-3xl p-12 border border-violet-500/20">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to 10x Your Response Rate?</h2>
+                <p class="text-gray-400 mb-8 max-w-xl mx-auto">Join 500+ founders and sales pros who use ReplyForge to write cold replies that actually convert.</p>
+                <a href="app.html" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition">
+                    Start Generating Replies — Free
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-800 py-8 mt-20">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-md flex items-center justify-center font-bold text-sm">R</div>
+                <span class="font-medium">ReplyForge</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2026 ReplyForge. Built for cold outreach pros.</p>
+        </div>
+    </footer>
+</body>
+</html>

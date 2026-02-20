@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReplyForge - Generate Replies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+    <nav class="border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-lg flex items-center justify-center font-bold">R</div>
+                <span class="text-xl font-bold">ReplyForge</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <div id="usage-badge" class="text-sm text-gray-400">
+                    <span id="remaining-count">5</span>/5 replies today
+                </div>
+                <button id="upgrade-btn" class="bg-violet-600 hover:bg-violet-500 px-4 py-2 rounded-lg font-medium transition text-sm">
+                    Upgrade to Pro
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <!-- Input Section -->
+        <section class="mb-12">
+            <h1 class="text-3xl font-bold mb-2">Generate Your Reply</h1>
+            <p class="text-gray-400 mb-8">Enter details about the lead and their post to generate personalized replies.</p>
+            
+            <form id="reply-form" class="space-y-6">
+                <div>
+                    <label for="lead-name" class="block text-sm font-medium text-gray-300 mb-2">Lead Name</label>
+                    <input 
+                        type="text" 
+                        id="lead-name" 
+                        placeholder="e.g., Sarah Chen"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition"
+                        required
+                    >
+                </div>
+                
+                <div>
+                    <label for="post-content" class="block text-sm font-medium text-gray-300 mb-2">Post Content</label>
+                    <textarea 
+                        id="post-content" 
+                        rows="4"
+                        placeholder="Paste the LinkedIn post or tweet you're replying to..."
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition resize-none"
+                        required
+                    ></textarea>
+                </div>
+                
+                <div>
+                    <label for="pain-point" class="block text-sm font-medium text-gray-300 mb-2">Pain Point / Opportunity</label>
+                    <textarea 
+                        id="pain-point" 
+                        rows="2"
+                        placeholder="What problem are they facing? What value can you offer?"
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition resize-none"
+                        required
+                    ></textarea>
+                </div>
+
+                <div>
+                    <label for="context" class="block text-sm font-medium text-gray-300 mb-2">Your Context (Optional)</label>
+                    <textarea 
+                        id="context" 
+                        rows="2"
+                        placeholder="Brief info about your product/service to personalize the reply..."
+                        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition resize-none"
+                    ></textarea>
+                </div>
+
+                <button 
+                    type="submit" 
+                    id="generate-btn"
+                    class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-4 rounded-xl font-semibold text-lg transition shadow-lg shadow-violet-500/25 flex items-center justify-center gap-2"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    Generate 3 Reply Variants
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Your Reply Variants</h2>
+                <button id="regenerate-btn" class="text-violet-400 hover:text-violet-300 flex items-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Regenerate
+                </button>
+            </div>
+            
+            <div id="replies-container" class="space-y-4">
+                <!-- Replies will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="hidden text-center py-16">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-violet-500 border-t-transparent mb-4"></div>
+            <p class="text-gray-400">Generating personalized replies...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="hidden bg-red-500/10 border border-red-500/20 rounded-xl p-6 text-center">
+            <p class="text-red-400" id="error-message">Something went wrong. Please try again.</p>
+        </div>
+
+        <!-- Limit Reached Modal -->
+        <div id="limit-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 max-w-md mx-4 text-center">
+                <div class="w-16 h-16 bg-violet-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Daily Limit Reached</h3>
+                <p class="text-gray-400 mb-6">You've used all 5 free replies today. Upgrade to Pro for unlimited replies.</p>
+                <div class="flex gap-3">
+                    <button id="close-modal" class="flex-1 bg-gray-800 hover:bg-gray-700 py-3 rounded-lg font-medium transition">
+                        Maybe Later
+                    </button>
+                    <button class="flex-1 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-3 rounded-lg font-medium transition">
+                        Upgrade - $9/mo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // State management
+        const state = {
+            remainingReplies: 5,
+            lastResetDate: new Date().toDateString()
+        };
+
+        // Load state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('replyforge_state');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                // Reset count if it's a new day
+                if (parsed.lastResetDate !== new Date().toDateString()) {
+                    state.remainingReplies = 5;
+                    state.lastResetDate = new Date().toDateString();
+                } else {
+                    state.remainingReplies = parsed.remainingReplies;
+                    state.lastResetDate = parsed.lastResetDate;
+                }
+            }
+            updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('replyforge_state', JSON.stringify(state));
+        }
+
+        // Update UI with current state
+        function updateUI() {
+            document.getElementById('remaining-count').textContent = state.remainingReplies;
+            const badge = document.getElementById('usage-badge');
+            if (state.remainingReplies === 0) {
+                badge.classList.add('text-red-400');
+                badge.classList.remove('text-gray-400');
+            }
+        }
+
+        // DOM elements
+        const form = document.getElementById('reply-form');
+        const generateBtn = document.getElementById('generate-btn');
+        const resultsSection = document.getElementById('results-section');
+        const repliesContainer = document.getElementById('replies-container');
+        const loadingState = document.getElementById('loading-state');
+        const errorState = document.getElementById('error-state');
+        const limitModal = document.getElementById('limit-modal');
+        const closeModal = document.getElementById('close-modal');
+        const regenerateBtn = document.getElementById('regenerate-btn');
+
+        // API endpoint - change this when deploying
+        const API_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000/api/generate'
+            : 'https://replyforge-api.onrender.com/api/generate';
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Check limit
+            if (state.remainingReplies <= 0) {
+                limitModal.classList.remove('hidden');
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                leadName: document.getElementById('lead-name').value,
+                postContent: document.getElementById('post-content').value,
+                painPoint: document.getElementById('pain-point').value,
+                context: document.getElementById('context').value
+            };
+
+            // Show loading
+            loadingState.classList.remove('hidden');
+            errorState.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) throw new Error('API request failed');
+
+                const data = await response.json();
+                
+                // Display replies
+                displayReplies(data.replies);
+
+                // Decrement counter
+                state.remainingReplies--;
+                saveState();
+                updateUI();
+
+            } catch (error) {
+                console.error('Error:', error);
+                errorState.classList.remove('hidden');
+                document.getElementById('error-message').textContent = 
+                    'Failed to generate replies. Please check your connection and try again.';
+            } finally {
+                loadingState.classList.add('hidden');
+            }
+        });
+
+        // Display replies
+        function displayReplies(replies) {
+            repliesContainer.innerHTML = '';
+            
+            const styles = [
+                { border: 'violet', label: 'Casual + Value Prop' },
+                { border: 'fuchsia', label: 'Empathy + Question' },
+                { border: 'pink', label: 'Helpful + Soft Ask' }
+            ];
+
+            replies.forEach((reply, index) => {
+                const style = styles[index] || styles[0];
+                const card = document.createElement('div');
+                card.className = `bg-gradient-to-r from-${style.border}-500/10 to-transparent border-l-2 border-${style.border}-500 p-4 rounded-r-lg`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="flex-1">
+                            <p class="text-gray-200 mb-2">${reply.text}</p>
+                            <span class="text-${style.border}-400 text-xs">${style.label}</span>
+                        </div>
+                        <button class="copy-btn p-2 hover:bg-gray-700 rounded-lg transition flex-shrink-0" data-text="${encodeURIComponent(reply.text)}">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                repliesContainer.appendChild(card);
+            });
+
+            resultsSection.classList.remove('hidden');
+        }
+
+        // Copy to clipboard
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.copy-btn')) {
+                const btn = e.target.closest('.copy-btn');
+                const text = decodeURIComponent(btn.dataset.text);
+                navigator.clipboard.writeText(text).then(() => {
+                    // Show feedback
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                    setTimeout(() => btn.innerHTML = originalHTML, 1500);
+                });
+            }
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => limitModal.classList.add('hidden'));
+
+        // Regenerate
+        regenerateBtn.addEventListener('click', () => {
+            form.dispatchEvent(new Event('submit'));
+        });
+
+        // Initialize
+        loadState();
+    </script>
+</body>
+</html>
